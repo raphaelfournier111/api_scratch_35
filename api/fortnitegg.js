@@ -11,12 +11,12 @@ export async function GET() {
       }
     );
 
-    if (!response.ok) {
-      return new Response("ERREUR FORTNITE.GG", {
-        status: 502
-      });
-    }
-
+if (!response.ok) {
+  return new Response(
+    "ERREUR HTTP : " + response.status,
+    { status: 502 }
+  );
+}
     const html = await response.text();
 
     const text = html
